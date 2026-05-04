@@ -10,7 +10,6 @@ Enterprise decision-support tool that helps product teams determine the **approp
 - **Step 4 — Results**: tier, risk, confidence, “why this tier”, next steps, timeline impact
 - **Export/share**:
   - “Download summary (PDF)” via browser print (uses the app’s print stylesheet)
-  - “JSON” download of the full assessment payload
   - “Share” copies a URL hash that round-trips the assessment (no backend)
 
 ## Tech stack
