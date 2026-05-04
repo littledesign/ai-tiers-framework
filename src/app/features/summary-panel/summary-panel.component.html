@@ -1,0 +1,67 @@
+<aside class="panel" aria-label="Live recommendation summary">
+  <header class="panel__header">
+    <span class="panel__eyebrow">Live preview</span>
+    <h3 class="panel__title">Current recommendation</h3>
+  </header>
+
+  @if (!hasMeaningfulAnswers()) {
+    <div class="panel__empty">
+      <span class="panel__empty-icon" aria-hidden="true">
+        <app-icon name="sliders" [size]="20" />
+      </span>
+      <p class="panel__empty-text">
+        Start answering on the left. Your tier will appear here as you go.
+      </p>
+    </div>
+  } @else {
+    <div class="panel__body">
+      <app-tier-badge [tierId]="result().tier" size="lg" />
+
+      <p class="panel__tagline">{{ tier().tagline }}</p>
+
+      <nz-divider class="panel__divider" />
+
+      <dl class="panel__meta">
+        <dt>Risk</dt>
+        <dd>
+          <nz-tag [nzColor]="riskTone().color">{{ riskTone().label }}</nz-tag>
+        </dd>
+        <dt>Confidence</dt>
+        <dd>
+          <div class="panel__confidence">
+            <nz-progress
+              [nzPercent]="result().confidence"
+              [nzStrokeColor]="confidenceColor()"
+              nzSize="small"
+              [nzShowInfo]="false"
+              class="panel__confidence-bar"
+            />
+            <span>{{ result().confidence }}%</span>
+          </div>
+        </dd>
+        @if (context().projectName) {
+          <dt>Project</dt>
+          <dd class="panel__project">{{ context().projectName }}</dd>
+        }
+      </dl>
+
+      @if (result().warnings.length > 0) {
+        <div class="panel__warnings">
+          @for (w of result().warnings; track w) {
+            <p class="panel__warning">
+              <app-icon name="alert-triangle" [size]="14" />
+              <span>{{ w }}</span>
+            </p>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <footer class="panel__footer">
+    <a routerLink="/compare" class="panel__link">
+      Compare all three tiers
+      <app-icon name="arrow-right" [size]="12" />
+    </a>
+  </footer>
+</aside>

@@ -1,0 +1,143 @@
+:host {
+  display: block;
+}
+
+.guard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.guard__step-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-brand-500);
+  background: var(--color-brand-50);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.guard__title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--color-ink-900);
+  letter-spacing: -0.01em;
+}
+
+.guard__lede {
+  font-size: 14px;
+  color: var(--color-ink-500);
+  margin: 0;
+  max-width: 60ch;
+  line-height: 1.55;
+}
+
+.guard__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guard__progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--color-ink-700);
+}
+
+.guard__progress-label {
+  font-weight: 500;
+}
+
+.guard__progress-meta {
+  color: var(--color-ink-500);
+}
+
+.guard__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.guard__item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  background: var(--color-surface);
+  transition: background-color 120ms ease, border-color 120ms ease;
+
+  &:hover {
+    background: var(--color-ink-50);
+    border-color: var(--color-ink-300);
+  }
+
+  // Make the entire row clickable, not just the checkbox dot.
+  :host ::ng-deep label.ant-checkbox-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.guard__item--checked {
+  background: var(--color-brand-50);
+  border-color: var(--color-brand-500);
+}
+
+.guard__item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guard__item-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink-900);
+  line-height: 1.4;
+}
+
+.guard__item-help {
+  font-size: 12px;
+  color: var(--color-ink-500);
+  line-height: 1.5;
+}
+
+.guard__banner {
+  margin-top: 4px;
+}
+
+.guard__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.ml-2 { margin-left: 8px; }
+
+@media (max-width: 768px) {
+  .guard__list {
+    grid-template-columns: 1fr;
+  }
+  .guard {
+    padding: 20px;
+  }
+}

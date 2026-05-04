@@ -1,0 +1,56 @@
+<div class="assessment">
+  <header class="assessment__intro">
+    <div>
+      <h1 class="assessment__title">AI Usage Tier Assessment</h1>
+      <p class="assessment__lede">
+        Answer a few questions about your project. We'll recommend the right level of UX
+        involvement, surface risks, and tell you exactly why.
+      </p>
+    </div>
+    <button
+      nz-button
+      nzType="default"
+      nzSize="small"
+      class="no-print"
+      (click)="onReset()"
+      aria-label="Start a new assessment"
+    >
+      <app-icon name="refresh-cw" [size]="14" />
+      <span class="ml-2">Start over</span>
+    </button>
+  </header>
+
+  <nz-steps
+    [nzCurrent]="currentStep()"
+    nzSize="small"
+    class="assessment__stepper no-print"
+    aria-label="Assessment progress"
+  >
+    @for (step of steps; track step.title) {
+      <nz-step [nzTitle]="step.title"></nz-step>
+    }
+  </nz-steps>
+
+  <div class="assessment__layout">
+    <section class="assessment__main" aria-live="polite">
+      @switch (currentStep()) {
+        @case (0) {
+          <app-project-context-step (next)="onNext()" />
+        }
+        @case (1) {
+          <app-decision-tree-step (next)="onNext()" (prev)="onPrev()" />
+        }
+        @case (2) {
+          <app-guardrails-step (next)="onNext()" (prev)="onPrev()" />
+        }
+        @case (3) {
+          <app-results-step (prev)="onPrev()" (reset)="onReset()" />
+        }
+      }
+    </section>
+
+    <aside class="assessment__aside no-print" aria-label="Live recommendation summary">
+      <app-summary-panel />
+    </aside>
+  </div>
+</div>

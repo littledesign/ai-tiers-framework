@@ -1,0 +1,64 @@
+<section class="guard" aria-labelledby="guard-title">
+  <header class="guard__header">
+    <span class="guard__step-label">Step 3 of 4</span>
+    <h2 id="guard-title" class="guard__title">Guardrails quick check</h2>
+    <p class="guard__lede">
+      Tick everything you can confidently confirm is in place. Anything you can't tick is a gap
+      we'll flag in the recommendation.
+    </p>
+  </header>
+
+  <div class="guard__progress" aria-live="polite">
+    <div class="guard__progress-row">
+      <span class="guard__progress-label">
+        {{ coveredCount() }} of {{ guardrails.length }} guardrails covered
+      </span>
+      <span class="guard__progress-meta">
+        {{ gapCount() }} gap{{ gapCount() === 1 ? '' : 's' }}
+      </span>
+    </div>
+    <nz-progress
+      [nzPercent]="progressPercent()"
+      [nzStrokeColor]="progressColor()"
+      [nzShowInfo]="false"
+      nzSize="small"
+    />
+  </div>
+
+  <ul class="guard__list" role="list">
+    @for (item of guardrails; track item.id) {
+      <li class="guard__item" [class.guard__item--checked]="getValue(item.id)">
+        <label nz-checkbox [ngModel]="getValue(item.id)" (ngModelChange)="onToggle(item.id, $event)">
+          <span class="guard__item-content">
+            <span class="guard__item-label">
+              {{ item.label }}
+              @for (term of (item.glossary | keyvalue); track term.key) {
+                <app-info-tooltip [text]="$any(term.value)" />
+              }
+            </span>
+            <span class="guard__item-help">{{ item.help }}</span>
+          </span>
+        </label>
+      </li>
+    }
+  </ul>
+
+  <nz-alert
+    [nzType]="bannerConfig().type"
+    nzShowIcon
+    [nzMessage]="bannerConfig().title"
+    [nzDescription]="bannerConfig().description"
+    class="guard__banner"
+  />
+
+  <footer class="guard__footer">
+    <button nz-button nzSize="large" (click)="onBack()">
+      <app-icon name="arrow-left" [size]="14" />
+      <span class="ml-2">Back</span>
+    </button>
+    <button nz-button nzType="primary" nzSize="large" (click)="onContinue()">
+      See recommendation
+      <app-icon name="arrow-right" [size]="14" />
+    </button>
+  </footer>
+</section>

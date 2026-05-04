@@ -1,0 +1,260 @@
+// ng-zorro all-in-one prebuilt CSS bundle. Tradeoff: ~250KB CSS over picking
+// per-component files, but it covers every ng-zorro component we use without
+// brittle import paths, and gzips well. Theme overrides live in CSS variables
+// below — ng-zorro reads --ant-* tokens at runtime.
+@import 'ng-zorro-antd/ng-zorro-antd.min.css';
+
+// Tailwind utility layers. Preflight is disabled in tailwind.config.js so it
+// doesn't fight ng-zorro's reset; we only want the utilities and components.
+@tailwind components;
+@tailwind utilities;
+
+// =============================================================================
+// Design tokens (Fidelity-style palette + layout rules from Ken's spec).
+// =============================================================================
+:root {
+  --header-height: 72px;
+
+  // Core palette
+  --color-green-600: #368727;
+  --color-green-900: #044014;
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f9f7f5;
+  --color-neutral-500: #757473;
+  --color-neutral-700: #403f3e;
+  --color-text-default: #141414;
+  --color-link: #1d3986;
+  --color-border: #e0e0e0;
+
+  // Tier colors
+  --color-tier-1: var(--color-green-600);
+  --color-tier-1-bg: #e8f1ea;
+  --color-tier-2: #b8860b;
+  --color-tier-2-bg: #fdf6e3;
+  --color-tier-3: #b23a3a;
+  --color-tier-3-bg: #fbecec;
+
+  // Surfaces
+  --color-surface: var(--color-neutral-0);
+  --color-surface-muted: var(--color-neutral-50);
+
+  // Risk colors (used by admin + results)
+  --color-risk-low: var(--color-green-600);
+  --color-risk-medium: #b8860b;
+  --color-risk-high: #b23a3a;
+
+  // Radii
+  --radius-sm: 4px;
+  --radius-md: 8px;  // inputs
+  --radius-lg: 24px; // cards
+
+  --shadow-card: 0 1px 2px 0 rgba(20, 20, 20, 0.04), 0 1px 3px 0 rgba(20, 20, 20, 0.06);
+  --shadow-elev: 0 4px 12px 0 rgba(20, 20, 20, 0.08);
+
+  // Typography
+  --font-body: 'Avenir Next', Avenir, 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  --font-heading: 'Roboto Serif', serif;
+}
+
+// ng-zorro theme overrides via runtime CSS variables.
+:root {
+  --ant-primary-color: var(--color-green-600);
+  --ant-primary-color-hover: #2f7b22;
+  --ant-primary-color-active: var(--color-green-600);
+  --ant-link-color: var(--color-link);
+  --ant-link-hover-color: #152a62;
+  --ant-link-active-color: #152a62;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text-default);
+  background-color: var(--color-neutral-50);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+a {
+  color: var(--color-link);
+}
+
+// H1 spacing spec
+h1 {
+  padding-bottom: 16px;
+}
+
+// Visible focus ring for keyboard users — required for WCAG 2.4.7.
+*:focus-visible {
+  outline: 2px solid var(--color-green-600);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+// ---------------------------------------------------------------------------
+// Component look & feel overrides (ng-zorro + our custom components)
+// ---------------------------------------------------------------------------
+
+// Cards: white background, 24px radius, border #e0e0e0
+.ant-card {
+  border-color: var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+// Inputs: text + border color, 8px radius
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector {
+  color: var(--color-neutral-700);
+  border-color: var(--color-neutral-500) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+// Input height spec (40px). Some ng-zorro inputs apply internal line-heights;
+// set height on the wrapper and align content for consistency.
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector {
+  height: 40px !important;
+}
+
+.ant-input {
+  line-height: 38px !important;
+}
+
+.ant-input-affix-wrapper {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+}
+
+.ant-select-selector {
+  display: flex !important;
+  align-items: center;
+}
+
+// Buttons: typography + height + disabled background
+.ant-btn {
+  height: 40px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+.ant-btn[disabled],
+.ant-btn.disabled {
+  background: #abaaab !important;
+  border-color: #abaaab !important;
+  color: #fff !important;
+}
+
+// Primary button colors
+.ant-btn-primary {
+  background: var(--color-green-600) !important;
+  border-color: var(--color-green-600) !important;
+  color: #fff !important;
+}
+
+.ant-btn-primary:hover {
+  background: #2f7b22 !important;
+  border-color: #2f7b22 !important;
+  color: #fff !important;
+}
+
+.ant-btn-primary:active,
+.ant-btn-primary:focus {
+  background: var(--color-green-600) !important;
+  border-color: var(--color-green-600) !important;
+  color: #fff !important;
+}
+
+// Secondary button: white background + border #525150 + hover bg #e6e4e1
+.ant-btn-default {
+  background: #fff !important;
+  border-color: #525150 !important;
+  color: var(--color-text-default) !important;
+}
+
+.ant-btn-default:hover {
+  background: #e6e4e1 !important;
+  border-color: #525150 !important;
+}
+
+// Steps: current step number circle should be Fidelity green.
+.ant-steps-item-process .ant-steps-item-icon {
+  background: var(--color-green-600) !important;
+  border-color: var(--color-green-600) !important;
+}
+
+.ant-steps-item-process .ant-steps-item-icon > .ant-steps-icon {
+  color: #fff !important;
+}
+
+// Radio: selected (checked) color should be Fidelity green.
+.ant-radio-checked .ant-radio-inner {
+  border-color: var(--color-green-600) !important;
+}
+
+.ant-radio-inner::after {
+  background-color: var(--color-green-600) !important;
+}
+
+.ant-radio-wrapper:hover .ant-radio-inner,
+.ant-radio:hover .ant-radio-inner,
+.ant-radio-input:focus + .ant-radio-inner {
+  border-color: var(--color-green-600) !important;
+}
+
+// =============================================================================
+// Print styles — used by the "Download Summary" feature. Hides chrome (header,
+// stepper, summary panel) and prints just the results card with full color so
+// the PDF reads like a one-page enterprise report.
+// =============================================================================
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .no-print,
+  app-shell-header,
+  app-summary-panel,
+  app-stepper,
+  .ant-btn,
+  nz-steps {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .ant-card {
+    box-shadow: none !important;
+    border: 1px solid var(--color-border) !important;
+    page-break-inside: avoid;
+  }
+}

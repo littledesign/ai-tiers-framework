@@ -1,0 +1,85 @@
+:host {
+  display: block;
+}
+
+.qcard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 28px 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.qcard__header {
+  margin-bottom: 20px;
+}
+
+.qcard__order {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-brand-500);
+  background: var(--color-brand-50);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.qcard__prompt {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-ink-900);
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.qcard__help {
+  font-size: 14px;
+  color: var(--color-ink-500);
+  margin: 8px 0 0;
+  line-height: 1.55;
+  max-width: 65ch;
+}
+
+.qcard__options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+// Override ng-zorro's default inline radio layout so each option is a full
+// clickable row — easier to scan, easier to tap on mobile.
+.qcard__option {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin: 0 !important;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+  background: var(--color-surface);
+
+  &:hover {
+    background: var(--color-ink-50);
+    border-color: var(--color-ink-300);
+  }
+}
+
+// Highlight the chosen option. ng-zorro adds .ant-radio-wrapper-checked when
+// selected; we just style the wrapper instead of the radio dot.
+:host ::ng-deep .ant-radio-wrapper-checked.qcard__option {
+  background: var(--color-brand-50);
+  border-color: var(--color-brand-500);
+}
+
+.qcard__option-label {
+  font-size: 14px;
+  color: var(--color-ink-900);
+  line-height: 1.5;
+}

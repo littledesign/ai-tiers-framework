@@ -1,0 +1,147 @@
+<section class="result" aria-labelledby="result-title">
+  <article
+    class="result__card"
+    [style.--tier-color]="tier().color"
+    [style.--tier-bg]="tier().bgColor"
+  >
+    <header class="result__header">
+      <div class="result__header-text">
+        <span class="result__step-label">Recommendation</span>
+        <h2 id="result-title" class="result__title">
+          {{ tier().label }} — {{ tier().name }}
+        </h2>
+        <p class="result__tagline">{{ tier().tagline }}</p>
+      </div>
+      <app-tier-badge [tierId]="result().tier" size="lg" [showName]="false" />
+    </header>
+
+    <div class="result__meta">
+      <div class="result__meta-item">
+        <span class="result__meta-label">Risk level</span>
+        <nz-tag [nzColor]="riskTag().color">{{ riskTag().label }}</nz-tag>
+      </div>
+      <div class="result__meta-item">
+        <span class="result__meta-label">Confidence</span>
+        <div class="result__confidence">
+          <nz-progress
+            [nzPercent]="result().confidence"
+            [nzStrokeColor]="confidenceColor()"
+            nzSize="small"
+            [nzShowInfo]="false"
+            class="result__confidence-bar"
+          />
+          <span class="result__confidence-value">{{ result().confidence }}%</span>
+        </div>
+      </div>
+      <div class="result__meta-item">
+        <span class="result__meta-label">Timeline impact</span>
+        <span class="result__meta-value">{{ result().timelineImpact }}</span>
+      </div>
+    </div>
+
+    @if (result().warnings.length > 0) {
+      <div class="result__warnings">
+        @for (w of result().warnings; track w) {
+          <nz-alert nzType="warning" nzShowIcon [nzMessage]="w" />
+        }
+      </div>
+    }
+
+    <nz-divider />
+
+    <div class="result__body">
+      <section class="result__section">
+        <h3 class="result__section-title">
+          <app-icon name="user" [size]="16" />
+          UX role
+        </h3>
+        <p class="result__section-body">{{ tier().uxRole }}</p>
+      </section>
+
+      <section class="result__section">
+        <h3 class="result__section-title">
+          <app-icon name="cpu" [size]="16" />
+          AI role
+        </h3>
+        <p class="result__section-body">{{ tier().aiRole }}</p>
+      </section>
+    </div>
+
+    <nz-divider />
+
+    <section class="result__section result__section--full">
+      <h3 class="result__section-title">
+        <app-icon name="info" [size]="16" />
+        Why this tier was selected
+      </h3>
+      <ul class="result__list">
+        @for (reason of result().reasons; track reason) {
+          <li>{{ reason }}</li>
+        } @empty {
+          <li class="result__empty">Answer all decision-tree questions to see specific reasoning.</li>
+        }
+      </ul>
+    </section>
+
+    <section class="result__section result__section--full">
+      <h3 class="result__section-title">
+        <app-icon name="check-circle" [size]="16" />
+        Required next steps
+      </h3>
+      <ul class="result__list result__list--checked">
+        @for (step of result().nextSteps; track step) {
+          <li>{{ step }}</li>
+        }
+      </ul>
+    </section>
+
+    @if (result().whatWouldChangeIt.length > 0) {
+      <section class="result__section result__section--full result__section--muted">
+        <h3 class="result__section-title">
+          <app-icon name="sliders" [size]="16" />
+          What would change this tier?
+        </h3>
+        <ul class="result__list">
+          @for (item of result().whatWouldChangeIt; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (context().projectName || context().teamName) {
+      <footer class="result__project-footer">
+        <span class="result__project-label">Project</span>
+        <span class="result__project-value">
+          {{ context().projectName || 'Unnamed' }}
+          @if (context().teamName) {
+            <span class="result__project-team">— {{ context().teamName }}</span>
+          }
+        </span>
+      </footer>
+    }
+  </article>
+
+  <div class="result__actions no-print">
+    <div class="result__actions-left">
+      <button nz-button nzSize="large" (click)="onBack()">
+        <app-icon name="arrow-left" [size]="14" />
+        <span class="ml-2">Back</span>
+      </button>
+      <button nz-button nzType="default" nzSize="large" (click)="onReset()">
+        <app-icon name="refresh-cw" [size]="14" />
+        <span class="ml-2">Start a new assessment</span>
+      </button>
+    </div>
+    <div class="result__actions-right">
+      <button nz-button nzSize="large" (click)="onShare()" aria-label="Copy share link">
+        <app-icon name="share" [size]="14" />
+        <span class="ml-2">Share</span>
+      </button>
+      <button nz-button nzType="primary" nzSize="large" (click)="onPrint()">
+        <app-icon name="printer" [size]="14" />
+        <span class="ml-2">Download summary (PDF)</span>
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,88 @@
+<form [formGroup]="form" (ngSubmit)="onContinue()" class="ctx" novalidate>
+  <header class="ctx__header">
+    <span class="ctx__step-label">Step 1 of 4</span>
+    <h2 class="ctx__title">Tell us about the project</h2>
+    <p class="ctx__lede">
+      A few quick details. Used for the summary, the recommendation, and your team's history.
+    </p>
+  </header>
+
+  <div class="ctx__grid">
+    <nz-form-item>
+      <nz-form-label nzFor="projectName" nzRequired>Project name</nz-form-label>
+      <nz-form-control nzErrorTip="Project name is required (max 80 characters).">
+        <input
+          nz-input
+          id="projectName"
+          formControlName="projectName"
+          placeholder="e.g. Account opening flow"
+          maxlength="80"
+          autocomplete="off"
+        />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzFor="teamName" nzRequired>Team name</nz-form-label>
+      <nz-form-control nzErrorTip="Team name is required.">
+        <input
+          nz-input
+          id="teamName"
+          formControlName="teamName"
+          placeholder="e.g. Retail Investing UX"
+          maxlength="80"
+          autocomplete="off"
+        />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="ctx__full">
+      <nz-form-label nzRequired>Is this user-facing?</nz-form-label>
+      <nz-form-control nzErrorTip="Pick one.">
+        <nz-radio-group formControlName="isUserFacing">
+          <label nz-radio [nzValue]="true">Yes — real customers will see or use this.</label>
+          <label nz-radio [nzValue]="false">No — purely back-office or technical work.</label>
+        </nz-radio-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="ctx__full">
+      <nz-form-label nzRequired>Is it internal only?</nz-form-label>
+      <nz-form-control nzErrorTip="Pick one.">
+        <nz-radio-group formControlName="isInternalOnly">
+          <label nz-radio [nzValue]="true">Yes — used only by employees or partners.</label>
+          <label nz-radio [nzValue]="false">No — external users or customers are involved.</label>
+        </nz-radio-group>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="ctx__full">
+      <nz-form-label nzFor="stage" nzRequired>Stage</nz-form-label>
+      <nz-form-control nzErrorTip="Pick a stage.">
+        <nz-select
+          id="stage"
+          formControlName="stage"
+          nzPlaceHolder="Select the current stage"
+          [nzAllowClear]="false"
+        >
+          <nz-option nzValue="exploration" nzLabel="Exploration — early ideation, no commitments yet"></nz-option>
+          <nz-option nzValue="prototype" nzLabel="Prototype — building to learn or align"></nz-option>
+          <nz-option nzValue="production" nzLabel="Production — going to real users"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <footer class="ctx__footer">
+    <button
+      nz-button
+      nzType="primary"
+      nzSize="large"
+      type="submit"
+      [disabled]="form.invalid"
+    >
+      Continue to decision tree
+      <app-icon name="arrow-right" [size]="14" />
+    </button>
+  </footer>
+</form>

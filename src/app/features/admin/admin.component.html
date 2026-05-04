@@ -1,0 +1,83 @@
+<div class="admin">
+  <header class="admin__intro">
+    <div>
+      <h1 class="admin__title">Usage history</h1>
+      <p class="admin__lede">
+        Every completed assessment is stored locally in your browser. In production this
+        would sync to your team's analytics backend.
+      </p>
+    </div>
+    @if (records().length > 0) {
+      <button nz-button nzType="default" nzDanger (click)="onClearAll()">
+        <app-icon name="trash" [size]="14" />
+        <span class="ml-2">Clear all</span>
+      </button>
+    }
+  </header>
+
+  <section class="admin__stats" aria-label="Usage statistics">
+    <div class="admin__stat">
+      <span class="admin__stat-value">{{ stats().total }}</span>
+      <span class="admin__stat-label">Total assessments</span>
+    </div>
+    <div class="admin__stat admin__stat--tier1">
+      <span class="admin__stat-value">{{ stats().counts['TIER_1'] }}</span>
+      <span class="admin__stat-label">Tier 1 — AI-Accelerated UX</span>
+    </div>
+    <div class="admin__stat admin__stat--tier2">
+      <span class="admin__stat-value">{{ stats().counts['TIER_2'] }}</span>
+      <span class="admin__stat-label">Tier 2 — Partner-Led + Validation</span>
+    </div>
+    <div class="admin__stat admin__stat--tier3">
+      <span class="admin__stat-value">{{ stats().counts['TIER_3'] }}</span>
+      <span class="admin__stat-label">Tier 3 — AI Without UX</span>
+    </div>
+  </section>
+
+  <nz-card class="admin__table-card" [nzBordered]="false">
+    @if (records().length === 0) {
+      <nz-empty
+        nzNotFoundImage="simple"
+        [nzNotFoundContent]="'No assessments recorded yet'"
+      />
+    } @else {
+      <nz-table
+        #table
+        [nzData]="records()"
+        [nzPageSize]="20"
+        nzShowSizeChanger
+        nzSize="middle"
+        [nzShowPagination]="records().length > 20"
+      >
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Project</th>
+            <th>Team</th>
+            <th>Stage</th>
+            <th>Tier</th>
+            <th>Risk</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (record of table.data; track trackById($index, record)) {
+            <tr>
+              <td>{{ formatDate(record.completedAt) }}</td>
+              <td class="admin__project">{{ record.projectName || '—' }}</td>
+              <td>{{ record.teamName || '—' }}</td>
+              <td>{{ record.stage || '—' }}</td>
+              <td>
+                <nz-tag [nzColor]="tierMap()[record.tier].riskTagColor">
+                  {{ tierMap()[record.tier].label }}
+                </nz-tag>
+              </td>
+              <td class="admin__risk admin__risk--{{ record.risk }}">{{ record.risk }}</td>
+              <td>{{ record.confidence }}%</td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    }
+  </nz-card>
+</div>

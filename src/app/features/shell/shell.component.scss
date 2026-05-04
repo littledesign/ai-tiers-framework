@@ -1,0 +1,166 @@
+:host {
+  display: block;
+}
+
+.shell {
+  min-height: 100vh;
+  background: var(--color-neutral-50);
+  display: flex;
+  flex-direction: column;
+}
+
+// Hidden until it gets keyboard focus, then becomes visible. Lets screen-reader
+// and keyboard users jump straight to the main content past the nav.
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-brand-500);
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius-md) 0;
+  font-weight: 600;
+
+  &:focus {
+    left: 0;
+  }
+}
+
+.shell__header {
+  background: var(--color-green-900);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--header-height);
+}
+
+.shell__header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.shell__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+
+  &:hover {
+    color: #fff;
+    opacity: 0.92;
+  }
+}
+
+.shell__brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shell__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.shell__brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.shell__brand-subtitle {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 2px;
+}
+
+.shell__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.shell__nav-link {
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 0;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  border-bottom: 4px solid transparent;
+
+  &:hover {
+    background: #0a5520;
+    color: #fff;
+  }
+}
+
+.shell__nav-link--active {
+  background: transparent;
+  border-bottom-color: var(--color-green-600);
+  color: #fff;
+}
+
+.shell__main {
+  flex: 1;
+  padding: 32px 24px 64px;
+  // Programmatic focus on route change moves keyboard users here without
+  // visually showing a focus ring.
+  outline: none;
+}
+
+.shell__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.shell__footer {
+  background: var(--color-neutral-0);
+  border-top: 1px solid var(--color-border);
+  padding: 16px 24px;
+  font-size: 12px;
+  color: var(--color-neutral-700);
+}
+
+.shell__footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .shell__brand-subtitle {
+    display: none;
+  }
+
+  .shell__nav-link {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .shell__main {
+    padding: 16px 16px 48px;
+  }
+}

@@ -1,0 +1,69 @@
+<div class="comparison">
+  <header class="comparison__intro">
+    <h1 class="comparison__title">Compare AI usage tiers</h1>
+    <p class="comparison__lede">
+      A side-by-side reference for what each tier means, when to use it, and what UX
+      involvement looks like in practice.
+    </p>
+    <a nz-button nzType="primary" routerLink="/" class="comparison__cta">
+      <app-icon name="arrow-left" [size]="14" />
+      <span class="ml-2">Back to assessment</span>
+    </a>
+  </header>
+
+  <div class="comparison__grid">
+    @for (tier of tiers; track tier.id) {
+      <article
+        class="tier-card"
+        [class.tier-card--active]="tier.id === activeTierId()"
+        [style.--tier-color]="tier.color"
+        [style.--tier-bg]="tier.bgColor"
+      >
+        @if (tier.id === activeTierId()) {
+          <span class="tier-card__active-badge">Your recommended tier</span>
+        }
+
+        <div class="tier-card__header">
+          <span class="tier-card__icon" aria-hidden="true">
+            <app-icon [name]="tier.icon" [size]="20" />
+          </span>
+          <div>
+            <span class="tier-card__label">{{ tier.label }}</span>
+            <h2 class="tier-card__name">{{ tier.name }}</h2>
+          </div>
+        </div>
+
+        <p class="tier-card__tagline">{{ tier.tagline }}</p>
+
+        <nz-divider />
+
+        <dl class="tier-card__meta">
+          <dt>UX role</dt>
+          <dd>{{ tier.uxRole }}</dd>
+          <dt>AI role</dt>
+          <dd>{{ tier.aiRole }}</dd>
+          <dt>Risk level</dt>
+          <dd>
+            <nz-tag [nzColor]="tier.riskTagColor">{{ tier.defaultRisk }}</nz-tag>
+          </dd>
+          <dt>Timeline impact</dt>
+          <dd>{{ tier.timelineImpact }}</dd>
+        </dl>
+
+        <h3 class="tier-card__section-title">Use this tier when</h3>
+        <ul class="tier-card__list">
+          @for (item of tier.useWhen; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+
+        <h3 class="tier-card__section-title">Required next steps</h3>
+        <ul class="tier-card__list">
+          @for (step of tier.defaultNextSteps; track step) {
+            <li>{{ step }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</div>

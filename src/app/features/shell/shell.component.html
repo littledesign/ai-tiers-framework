@@ -1,0 +1,56 @@
+<nz-layout class="shell">
+  <!-- Skip link: lets keyboard users jump past navigation. WCAG 2.4.1. -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="shell__header no-print" role="banner">
+    <div class="shell__header-inner">
+      <a routerLink="/" class="shell__brand" aria-label="AI Usage Tiers Framework — home">
+        <span class="shell__brand-mark" aria-hidden="true">
+          <app-icon name="shield-check" [size]="22" />
+        </span>
+        <span class="shell__brand-text">
+          <span class="shell__brand-title">AI Usage Tiers</span>
+          <span class="shell__brand-subtitle">UX Decision Framework</span>
+        </span>
+      </a>
+
+      <nav class="shell__nav" aria-label="Primary">
+        <a
+          routerLink="/"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="shell__nav-link--active"
+          class="shell__nav-link"
+        >
+          Assessment
+        </a>
+        <a
+          routerLink="/compare"
+          routerLinkActive="shell__nav-link--active"
+          class="shell__nav-link"
+        >
+          Compare tiers
+        </a>
+        <a
+          routerLink="/admin"
+          routerLinkActive="shell__nav-link--active"
+          class="shell__nav-link"
+        >
+          Admin
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell__main" role="main" tabindex="-1">
+    <div class="shell__container">
+      <router-outlet />
+    </div>
+  </main>
+
+  <footer class="shell__footer no-print" role="contentinfo">
+    <div class="shell__footer-inner">
+      <span>Internal UX leadership tool. Use Tier 1 when in doubt.</span>
+      <span class="shell__footer-version">v1.0</span>
+    </div>
+  </footer>
+</nz-layout>

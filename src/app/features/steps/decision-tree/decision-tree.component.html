@@ -1,0 +1,52 @@
+<section class="tree" aria-labelledby="tree-title">
+  <header class="tree__header">
+    <span class="tree__step-label">Step 2 of 4</span>
+    <h2 id="tree-title" class="tree__title">Walk the decision tree</h2>
+    <p class="tree__lede">
+      Answer each question honestly. Pick "I'm not sure" when you genuinely don't know — we'll
+      lower the confidence score and steer toward the safer tier.
+    </p>
+  </header>
+
+  <div class="tree__questions">
+    @for (question of visibleQuestions(); track question.id; let last = $last) {
+      <app-question-card
+        [question]="question"
+        [value]="getAnswer(question.id)"
+        (change)="onAnswer(question.id, $event)"
+      />
+      @if (!last) {
+        <div class="tree__connector" aria-hidden="true">
+          <app-icon name="arrow-right" [size]="14" />
+        </div>
+      }
+    }
+  </div>
+
+  @if (!canContinue()) {
+    <nz-alert
+      nzType="info"
+      nzShowIcon
+      nzMessage="Answer the visible questions to continue"
+      nzDescription="The next question (or the result) will appear once you answer this one."
+      class="tree__hint"
+    />
+  }
+
+  <footer class="tree__footer">
+    <button nz-button nzSize="large" (click)="onBack()">
+      <app-icon name="arrow-left" [size]="14" />
+      <span class="ml-2">Back</span>
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      nzSize="large"
+      [disabled]="!canContinue()"
+      (click)="onContinue()"
+    >
+      Continue to guardrails
+      <app-icon name="arrow-right" [size]="14" />
+    </button>
+  </footer>
+</section>
